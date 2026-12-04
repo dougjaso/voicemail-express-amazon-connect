@@ -89,7 +89,8 @@ def _build_attachment(function_payload):
         'RawContent': audio_data,
         'FileName': recording_key.rsplit('/', 1)[-1],
         'ContentType': 'audio/wav',
-        'ContentDisposition': 'ATTACHMENT'
+        'ContentDisposition': 'ATTACHMENT',
+        'ContentTransferEncoding': 'BASE64'
     }
 
 def vmx3_to_ses_email(function_payload):

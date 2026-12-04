@@ -165,16 +165,21 @@ Resources:
           - Effect: Allow
             Action:
               - 'ses:SendEmail'
-              - 'ses:SendTemplatedEmail'
-              - 'ses:SendRawEmail'
             Resource:
-              !Join
+              - !Join
                 - ''
                 - - 'arn:aws:ses:'
                   - !Ref AWSRegion
                   - ':'
                   - !Ref AWS::AccountId
                   - ':identity/*'
+              - !Join
+                - ''
+                - - 'arn:aws:ses:'
+                  - !Ref AWSRegion
+                  - ':'
+                  - !Ref AWS::AccountId
+                  - ':template/*'
           - Effect: Allow
             Action:
               - 'transcribe:DeleteTranscriptionJob'

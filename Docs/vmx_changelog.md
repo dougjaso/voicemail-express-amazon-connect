@@ -4,6 +4,8 @@
 -  Fixed an issue where an empty vmx3_email_from or vmx3_email_to attribute caused email delivery to fail
 -  Fixed the formatting of the guided view to prevent rendering issues with the player
 -  Fixed the GovCloud SES permissions, which used the commercial partition ARN
+-  Updated the Packager SES permissions to match the current Amazon SES model. The `ses:SendEmail` permission is now granted on both email identities and email templates. The `ses:SendTemplatedEmail` and `ses:SendRawEmail` permissions were removed because Voicemail Express sends all email through the SES v2 `SendEmail` operation with a template.
+-  Set the attachment content transfer encoding explicitly (Base64) for email attachments
 -  Added option for the voicemail recording to be attached to emails as a .wav file (based on work by [sarbijit](https://github.com/kgopelom))
     -  New stack parameter: Enable Voicemail Recording as an Attachment with Email? (default: no)
     -  Recordings are attached only when the stack parameter is set to yes AND the contact has vmx3_email_attach_voicemail set to true

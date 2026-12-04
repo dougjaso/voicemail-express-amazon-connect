@@ -19,6 +19,7 @@ Enables the option to attach the voicemail recording to emails as a .wav file, i
    -  Fixed an issue that prevented email address overrides
    -  Fixed the formatting of the guided view to prevent rendering issues with the player
    -  Fixed the GovCloud email permissions to use the GovCloud partition
+   -  Updated the email permissions for the current Amazon SES model: `ses:SendEmail` is now granted on identities and templates, and the unused `SendTemplatedEmail` and `SendRawEmail` permissions were removed
    -  Increased the Packager function memory to 512 MB to support email attachments
    -  Added the `vmx3` workload type (`connect:WorkloadType`) to your Amazon Connect Customer Basic instance when task or guided task delivery is enabled. The value is not removed if Voicemail Express is uninstalled.
    -  Updated the SES template tool function to Python 3.13

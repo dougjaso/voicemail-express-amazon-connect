@@ -22,6 +22,7 @@ Make sure that you are setting the **vmx3_flag** value to `1` in your contact fl
 2.  For agent voicemails, validate that the agent ID is their email address
 3.  For queue voicemails, validate that you have added the **vmx3_queue_email** tag to the queue and populated it with a valid email address.
 4.  If you are using a custom template, make sure all variables referenced in the template exist as contact attributes on the call
+5.  If the VMXPackager logs show an access denied error for `ses:SendEmail`, check that the packager role's policy (**VMX_Packager_Policy_&lt;instance alias&gt;**) allows `ses:SendEmail` on both the identity and template resources in the region (`arn:aws:ses:REGION:ACCOUNT:identity/*` and `arn:aws:ses:REGION:ACCOUNT:template/*`; `aws-us-gov` in GovCloud)
 
 ## Removal Issues
 ### The VMXContactFlowStack fails to delete, causing the parent stack to fail as well.
