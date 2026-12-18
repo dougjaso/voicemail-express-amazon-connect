@@ -68,11 +68,14 @@ def genai_summarizer(function_payload):
     # 2. Send the summarization request
     # Send the request
     try:
-        summarization_response = bedrock.converse(
-            modelId=nova_model,
-            messages=conversation,
-            inferenceConfig=nova_config
-        )
+        converse_args = {
+            'modelId': nova_model,
+            'messages': conversation
+        }
+        # Claude 5.5 models reject non-default temperature/topP, so only send them to non-Anthropic models
+        if 'anthropic.' not in nova_model:
+            converse_args['inferenceConfig'] = nova_config
+        summarization_response = bedrock.converse(**converse_args)
         logger.debug(summarization_response)
         logger.debug('********** Summarization complete **********')
     

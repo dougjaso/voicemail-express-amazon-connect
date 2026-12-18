@@ -23,6 +23,7 @@ Enables the option to attach the voicemail recording to emails as a .wav file, i
    -  Increased the Packager function memory to 512 MB to support email attachments
    -  Added the `vmx3` workload type (`connect:WorkloadType`) to your Amazon Connect Customer Basic instance when task or guided task delivery is enabled. The value is not removed if Voicemail Express is uninstalled.
    -  Updated the SES template tool function to Python 3.13
+   -  Updated GovCloud templates to use Anthropic 5.5 models.
 
 ## How it works
 With Voicemail Express, customers can have the option to leave a voicemail for an individual agent or an Amazon Connect Customer Basic Queue. Once the voicemail is recorded, a series of processes take place in the following order:

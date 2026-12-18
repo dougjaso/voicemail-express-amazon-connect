@@ -139,7 +139,7 @@ Mappings:
       infModel: 'amazon.nova-lite-v1:0'
     us-gov-west-1:
       infRegion: 'us-gov-west-1'
-      infModel: 'anthropic.claude-3-5-sonnet-20240620-v1:0'
+      infModel: 'us-gov.anthropic.claude-sonnet-5-5'
 
 Conditions:
   ConnectTasksEnabled: !Equals 
